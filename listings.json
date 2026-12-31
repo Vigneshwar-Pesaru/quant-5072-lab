@@ -1,0 +1,15 @@
+[
+  {
+    "listing": "/journal/index.html",
+    "items": [
+      "/journal/2026-12-30-getting-started.html"
+    ]
+  },
+  {
+    "listing": "/notes/index.html",
+    "items": [
+      "/notes/multi-armed-bandits.html",
+      "/notes/returns-and-discounting.html"
+    ]
+  }
+]

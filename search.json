@@ -1,0 +1,100 @@
+[
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "Sutton and Barto, Reinforcement Learning: An Introduction\nDavid Silver, UCL course on reinforcement learning\nOpenAI, Spinning Up in Deep RL\nFarama Foundation, Gymnasium"
+  },
+  {
+    "objectID": "notes/multi-armed-bandits.html",
+    "href": "notes/multi-armed-bandits.html",
+    "title": "Multi-armed bandits",
+    "section": "",
+    "text": "An agent repeatedly picks one of \\(k\\) actions and receives a noisy reward. It keeps an estimate \\(Q(a)\\) of each action’s value and updates it incrementally:\n\\[\nQ_{n+1}(a) = Q_n(a) + \\frac{1}{n}\\left[R_n - Q_n(a)\\right]\n\\]\nWith probability \\(\\varepsilon\\) it explores a random action; otherwise it picks the action with the highest estimate.\n\nimport matplotlib.pyplot as plt\nimport numpy as np\n\n\ndef run(epsilon, k=10, steps=1000, runs=500, seed=0):\n    rng = np.random.default_rng(seed)\n    average = np.zeros(steps)\n    for _ in range(runs):\n        true_values = rng.normal(size=k)\n        q, n = np.zeros(k), np.zeros(k)\n        for t in range(steps):\n            a = rng.integers(k) if rng.random() &lt; epsilon else int(np.argmax(q))\n            reward = rng.normal(true_values[a])\n            n[a] += 1\n            q[a] += (reward - q[a]) / n[a]\n            average[t] += reward\n    return average / runs\n\n\nfor epsilon in (0.0, 0.01, 0.1):\n    plt.plot(run(epsilon), label=f\"epsilon = {epsilon}\")\nplt.xlabel(\"Step\")\nplt.ylabel(\"Average reward\")\nplt.legend()\nplt.show()"
+  },
+  {
+    "objectID": "journal/index.html",
+    "href": "journal/index.html",
+    "title": "Journal",
+    "section": "",
+    "text": "Getting started\n\n\n\nSetting up the lab\n\n\n\n\n\n\nDec 30, 2026\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Reinforcement Learning Lab",
+    "section": "",
+    "text": "My reinforcement learning materials and what I learn along the way.\n\nNotes: concepts explained, with math and code\nJournal: dated entries on progress and open questions\nResources: books, courses and libraries"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I am studying reinforcement learning and its applications to decision-making under uncertainty."
+  },
+  {
+    "objectID": "about.html#goals",
+    "href": "about.html#goals",
+    "title": "About",
+    "section": "Goals",
+    "text": "Goals\n\nUnderstand Markov decision processes and Bellman equations\nImplement core algorithms in Python\nRecord what I learn and the questions I still have"
+  },
+  {
+    "objectID": "journal/2026-12-30-getting-started.html",
+    "href": "journal/2026-12-30-getting-started.html",
+    "title": "Getting started",
+    "section": "",
+    "text": "Set up this site."
+  },
+  {
+    "objectID": "journal/2026-12-30-getting-started.html#what-i-did",
+    "href": "journal/2026-12-30-getting-started.html#what-i-did",
+    "title": "Getting started",
+    "section": "",
+    "text": "Set up this site."
+  },
+  {
+    "objectID": "journal/2026-12-30-getting-started.html#what-i-want-to-learn-next",
+    "href": "journal/2026-12-30-getting-started.html#what-i-want-to-learn-next",
+    "title": "Getting started",
+    "section": "What I want to learn next",
+    "text": "What I want to learn next\n\nMarkov decision processes\nDynamic programming\nTemporal-difference learning"
+  },
+  {
+    "objectID": "notes/index.html",
+    "href": "notes/index.html",
+    "title": "Notes",
+    "section": "",
+    "text": "Order By\n      Default\n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nTitle\n\n\n\nDescription\n\n\n\n\n\n\n\n\nMulti-armed bandits\n\n\nExploration vs. exploitation with epsilon-greedy\n\n\n\n\n\n\nReturns and discounting\n\n\nHow an agent values future rewards\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "notes/returns-and-discounting.html",
+    "href": "notes/returns-and-discounting.html",
+    "title": "Returns and discounting",
+    "section": "",
+    "text": "An agent cares about the total reward it collects over time, not only the next one. Later rewards are discounted by \\(\\gamma\\).\n\\[\nG_t = \\sum_{k=0}^{\\infty} \\gamma^k R_{t+k+1}, \\quad 0 \\le \\gamma &lt; 1\n\\]"
+  },
+  {
+    "objectID": "notes/returns-and-discounting.html#the-idea",
+    "href": "notes/returns-and-discounting.html#the-idea",
+    "title": "Returns and discounting",
+    "section": "",
+    "text": "An agent cares about the total reward it collects over time, not only the next one. Later rewards are discounted by \\(\\gamma\\).\n\\[\nG_t = \\sum_{k=0}^{\\infty} \\gamma^k R_{t+k+1}, \\quad 0 \\le \\gamma &lt; 1\n\\]"
+  },
+  {
+    "objectID": "notes/returns-and-discounting.html#example",
+    "href": "notes/returns-and-discounting.html#example",
+    "title": "Returns and discounting",
+    "section": "Example",
+    "text": "Example\n\nrewards = [1, 0, 2]\ngamma = 0.9\n\nG = sum(gamma**k * r for k, r in enumerate(rewards))\nprint(round(G, 2))\n\n2.62"
+  },
+  {
+    "objectID": "notes/returns-and-discounting.html#my-questions",
+    "href": "notes/returns-and-discounting.html#my-questions",
+    "title": "Returns and discounting",
+    "section": "My questions",
+    "text": "My questions\n\nWhat changes if gamma is close to 0?"
+  }
+]
