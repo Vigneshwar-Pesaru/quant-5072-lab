@@ -1,0 +1,10 @@
+---
+title: "Reinforcement Learning Lab"
+toc: false
+---
+
+My reinforcement learning materials and what I learn along the way.
+
+- [Notes](notes/index.qmd): concepts explained, with math and code
+- [Journal](journal/index.qmd): dated entries on progress and open questions
+- [Resources](resources.qmd): books, courses and libraries

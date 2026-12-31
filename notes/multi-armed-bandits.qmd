@@ -1,0 +1,42 @@
+---
+title: "Multi-armed bandits"
+description: "Exploration vs. exploitation with epsilon-greedy"
+order: 1
+jupyter: python3
+---
+
+An agent repeatedly picks one of $k$ actions and receives a noisy reward. It keeps an estimate $Q(a)$ of each action's value and updates it incrementally:
+
+$$
+Q_{n+1}(a) = Q_n(a) + \frac{1}{n}\left[R_n - Q_n(a)\right]
+$$
+
+With probability $\varepsilon$ it explores a random action; otherwise it picks the action with the highest estimate.
+
+```{python}
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def run(epsilon, k=10, steps=1000, runs=500, seed=0):
+    rng = np.random.default_rng(seed)
+    average = np.zeros(steps)
+    for _ in range(runs):
+        true_values = rng.normal(size=k)
+        q, n = np.zeros(k), np.zeros(k)
+        for t in range(steps):
+            a = rng.integers(k) if rng.random() < epsilon else int(np.argmax(q))
+            reward = rng.normal(true_values[a])
+            n[a] += 1
+            q[a] += (reward - q[a]) / n[a]
+            average[t] += reward
+    return average / runs
+
+
+for epsilon in (0.0, 0.01, 0.1):
+    plt.plot(run(epsilon), label=f"epsilon = {epsilon}")
+plt.xlabel("Step")
+plt.ylabel("Average reward")
+plt.legend()
+plt.show()
+```

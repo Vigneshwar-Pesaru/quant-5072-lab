@@ -1,0 +1,8 @@
+---
+title: "Notes"
+listing:
+  contents: "*.qmd"
+  sort: "order"
+  type: table
+  fields: [title, description]
+---

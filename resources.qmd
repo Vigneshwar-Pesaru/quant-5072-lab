@@ -1,0 +1,8 @@
+---
+title: "Resources"
+---
+
+- Sutton and Barto, [*Reinforcement Learning: An Introduction*](http://incompleteideas.net/book/the-book-2nd.html)
+- David Silver, [UCL course on reinforcement learning](https://www.davidsilver.uk/teaching/)
+- OpenAI, [Spinning Up in Deep RL](https://spinningup.openai.com/)
+- Farama Foundation, [Gymnasium](https://gymnasium.farama.org/)

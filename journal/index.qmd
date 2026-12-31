@@ -1,0 +1,7 @@
+---
+title: "Journal"
+listing:
+  contents: "*.qmd"
+  sort: "date desc"
+  type: default
+---

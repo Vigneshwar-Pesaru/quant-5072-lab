@@ -1,0 +1,30 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+
+website:
+  title: "Quant 5072 Lab"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: notes/index.qmd
+        text: Notes
+      - href: journal/index.qmd
+        text: Journal
+      - href: resources.qmd
+        text: Resources
+      - href: about.qmd
+        text: About
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-copy: true
+
+execute:
+  # Reuse saved results until a page's source changes
+  freeze: auto

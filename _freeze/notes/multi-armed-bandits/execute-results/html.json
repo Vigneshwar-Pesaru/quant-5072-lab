@@ -1,0 +1,12 @@
+{
+  "hash": "abecfebfe5d21e08a4919b0f84c5dfd5",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"Multi-armed bandits\"\ndescription: \"Exploration vs. exploitation with epsilon-greedy\"\norder: 1\njupyter: python3\n---\n\nAn agent repeatedly picks one of $k$ actions and receives a noisy reward. It keeps an estimate $Q(a)$ of each action's value and updates it incrementally:\n\n$$\nQ_{n+1}(a) = Q_n(a) + \\frac{1}{n}\\left[R_n - Q_n(a)\\right]\n$$\n\nWith probability $\\varepsilon$ it explores a random action; otherwise it picks the action with the highest estimate.\n\n::: {#475ce426 .cell execution_count=1}\n``` {.python .cell-code}\nimport matplotlib.pyplot as plt\nimport numpy as np\n\n\ndef run(epsilon, k=10, steps=1000, runs=500, seed=0):\n    rng = np.random.default_rng(seed)\n    average = np.zeros(steps)\n    for _ in range(runs):\n        true_values = rng.normal(size=k)\n        q, n = np.zeros(k), np.zeros(k)\n        for t in range(steps):\n            a = rng.integers(k) if rng.random() < epsilon else int(np.argmax(q))\n            reward = rng.normal(true_values[a])\n            n[a] += 1\n            q[a] += (reward - q[a]) / n[a]\n            average[t] += reward\n    return average / runs\n\n\nfor epsilon in (0.0, 0.01, 0.1):\n    plt.plot(run(epsilon), label=f\"epsilon = {epsilon}\")\nplt.xlabel(\"Step\")\nplt.ylabel(\"Average reward\")\nplt.legend()\nplt.show()\n```\n\n::: {.cell-output .cell-output-display}\n![](multi-armed-bandits_files/figure-html/cell-2-output-1.png){width=590 height=430}\n:::\n:::\n\n\n",
+    "supporting": [
+      "multi-armed-bandits_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

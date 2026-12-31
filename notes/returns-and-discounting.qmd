@@ -1,0 +1,28 @@
+---
+title: "Returns and discounting"
+description: "How an agent values future rewards"
+order: 2
+---
+
+## The idea
+
+An agent cares about the total reward it collects over time,
+not only the next one. Later rewards are discounted by $\gamma$.
+
+$$
+G_t = \sum_{k=0}^{\infty} \gamma^k R_{t+k+1}, \quad 0 \le \gamma < 1
+$$
+
+## Example
+
+```{python}
+rewards = [1, 0, 2]
+gamma = 0.9
+
+G = sum(gamma**k * r for k, r in enumerate(rewards))
+print(round(G, 2))
+```
+
+## My questions
+
+- What changes if gamma is close to 0?

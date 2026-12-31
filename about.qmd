@@ -1,0 +1,12 @@
+---
+title: "About"
+---
+
+I am studying reinforcement learning and its applications to
+decision-making under uncertainty.
+
+## Goals
+
+- Understand Markov decision processes and Bellman equations
+- Implement core algorithms in Python
+- Record what I learn and the questions I still have

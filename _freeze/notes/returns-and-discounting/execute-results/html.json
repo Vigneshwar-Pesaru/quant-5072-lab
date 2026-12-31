@@ -1,0 +1,12 @@
+{
+  "hash": "6d060c85ad3a61f77f77d8c78611d3d2",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"Returns and discounting\"\ndescription: \"How an agent values future rewards\"\norder: 2\n---\n\n## The idea\n\nAn agent cares about the total reward it collects over time,\nnot only the next one. Later rewards are discounted by $\\gamma$.\n\n$$\nG_t = \\sum_{k=0}^{\\infty} \\gamma^k R_{t+k+1}, \\quad 0 \\le \\gamma < 1\n$$\n\n## Example\n\n::: {#9d81a534 .cell execution_count=1}\n``` {.python .cell-code}\nrewards = [1, 0, 2]\ngamma = 0.9\n\nG = sum(gamma**k * r for k, r in enumerate(rewards))\nprint(round(G, 2))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n2.62\n```\n:::\n:::\n\n\n## My questions\n\n- What changes if gamma is close to 0?\n\n",
+    "supporting": [
+      "returns-and-discounting_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}
