@@ -21,7 +21,10 @@ website:
 
 format:
   html:
-    theme: cosmo
+    theme:
+      dark: darkly
+      light: cosmo
+    include-after-body: bubbles.html
     toc: true
     code-copy: true
 
